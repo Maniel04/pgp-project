@@ -1,0 +1,30 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.2.1'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'mac.crypto'
+version = '1.0.0'
+description = 'PGP dashboard - backend'
+
+// Any JDK from 17 upwards can build the project
+java {
+	sourceCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	// Test classes are independent, so they can run at the same time
+	maxParallelForks = Math.max(1, Runtime.runtime.availableProcessors().intdiv(2))
+}

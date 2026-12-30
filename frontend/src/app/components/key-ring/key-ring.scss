@@ -1,0 +1,33 @@
+ul {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.empty {
+  margin: 1.25rem 0 0;
+}
+
+details {
+  margin-top: 0.75rem;
+
+  p {
+    margin: 0.5rem 0 0;
+  }
+}
+
+summary {
+  width: fit-content;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,64 @@
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+
+  .field:nth-child(3),
+  .error,
+  .btn {
+    grid-column: 1 / -1;
+  }
+
+  .btn {
+    justify-self: start;
+  }
+}
+
+.steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    --tone: var(--public);
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  li.secret {
+    --tone: var(--secret);
+  }
+
+  .hint {
+    margin: 0.125rem 0 0.5rem;
+  }
+}
+
+.step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.badge {
+  color: var(--tone);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.value {
+  max-height: 6.5rem;
+  overflow-y: auto;
+  color: var(--tone);
+}
+
+@media (max-width: 36rem) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,47 @@
+<section>
+  <h2>Key ring</h2>
+  <p class="hint">The keys are kept until the server stops. Only their public part is shown here.</p>
+
+  @if (errorMessage()) {
+    <p class="error" role="alert">{{ errorMessage() }}</p>
+    <button type="button" class="btn" (click)="loadKeys()">Try again</button>
+  } @else if (isLoading()) {
+    <p class="empty">Loading the keys…</p>
+  } @else if (keys().length === 0) {
+    <p class="empty">There are no keys yet. Create one in the Generate key tab.</p>
+  }
+
+  <ul>
+    @for (key of keys(); track key.keyId) {
+      <li>
+        <h3>{{ key.userId }}</h3>
+        <dl>
+          <dt>Key ID</dt>
+          <dd class="code">{{ key.keyId }}</dd>
+          <dt>Fingerprint</dt>
+          <dd class="code">{{ key.fingerprint }}</dd>
+          <dt>Type</dt>
+          <dd>RSA, {{ key.keySize }} bits</dd>
+          <dt>Created</dt>
+          <dd>{{ key.createdAt | date: 'd MMM y, HH:mm' }}</dd>
+        </dl>
+
+        <details>
+          <summary>Public key (n, e)</summary>
+          <p class="code">n = {{ key.n }}</p>
+          <p class="code">e = {{ key.e }}</p>
+        </details>
+
+        <div class="actions">
+          @if (keyToDelete() === key.keyId) {
+            <span>Delete this key pair? It cannot be recovered.</span>
+            <button type="button" class="btn danger" (click)="deleteKey(key.keyId)">Delete key pair</button>
+            <button type="button" class="btn" (click)="keyToDelete.set(null)">Keep it</button>
+          } @else {
+            <button type="button" class="btn" (click)="keyToDelete.set(key.keyId)">Delete</button>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+</section>

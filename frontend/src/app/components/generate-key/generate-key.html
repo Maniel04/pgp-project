@@ -1,0 +1,82 @@
+<section>
+  <h2>Generate a key pair</h2>
+  <p class="hint">
+    The public key is for everyone who writes to you. The private key stays in the key ring of the server.
+  </p>
+
+  <form (ngSubmit)="generate()">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" [(ngModel)]="name" [disabled]="isLoading()" maxlength="100" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        [disabled]="isLoading()"
+        maxlength="100"
+        autocomplete="email"
+      />
+    </div>
+    <div class="field">
+      <label for="key-size">Key size</label>
+      <select id="key-size" name="keySize" [(ngModel)]="keySize" [disabled]="isLoading()">
+        @for (size of keySizes; track size.value) {
+          <option [ngValue]="size.value">{{ size.label }}</option>
+        }
+      </select>
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" class="btn primary" [disabled]="isLoading()">
+      {{ isLoading() ? 'Searching for primes…' : 'Generate key pair' }}
+    </button>
+  </form>
+</section>
+
+@if (result(); as result) {
+  <section class="result" aria-live="polite">
+    <h2>{{ result.key.userId }}</h2>
+    <dl>
+      <dt>Key ID</dt>
+      <dd class="code">{{ result.key.keyId }}</dd>
+      <dt>Fingerprint</dt>
+      <dd class="code">{{ result.key.fingerprint }}</dd>
+      <dt>Type</dt>
+      <dd>RSA, {{ result.key.keySize }} bits</dd>
+    </dl>
+
+    <div class="actions">
+      <button type="button" class="btn" (click)="copyFingerprint()">Copy fingerprint</button>
+      <button type="button" class="btn" [attr.aria-expanded]="showSteps()" (click)="showSteps.set(!showSteps())">
+        {{ showSteps() ? 'Hide steps' : 'Show steps' }}
+      </button>
+      <button type="button" class="btn" (click)="clear()">Clear</button>
+      <span class="hint" role="status">{{ copyMessage() }}</span>
+    </div>
+
+    @if (showSteps()) {
+      <ol class="steps">
+        @for (step of result.steps; track step.n) {
+          <li [class.secret]="step.secret">
+            <div class="step-head">
+              <h3>{{ step.n }}. {{ step.title }}</h3>
+              <span class="badge">{{ step.secret ? 'Secret' : 'Public' }}</span>
+            </div>
+            <p class="hint">{{ step.explanation }}</p>
+            <div class="code value" tabindex="0" role="group" [attr.aria-label]="step.title">{{ step.value }}</div>
+          </li>
+        }
+      </ol>
+      <p class="hint">
+        The secret values are shown here only to explain the algorithm. A real PGP program never displays them.
+      </p>
+    }
+  </section>
+}
